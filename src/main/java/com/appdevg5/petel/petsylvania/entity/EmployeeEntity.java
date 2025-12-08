@@ -18,7 +18,9 @@ public class EmployeeEntity {
     private String contactNumber;
     private String email;
 
-    public EmployeeEntity() { super(); }
+    public EmployeeEntity() { 
+        super(); 
+    }
 
     public EmployeeEntity(String firstName, String lastName, String position, String contactNumber, String email) {
         this.firstName = firstName;

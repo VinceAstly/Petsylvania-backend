@@ -2,7 +2,6 @@ package com.appdevg5.petel.petsylvania.service;
 
 import com.appdevg5.petel.petsylvania.entity.RoomEntity;
 import com.appdevg5.petel.petsylvania.repository.RoomRepository;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

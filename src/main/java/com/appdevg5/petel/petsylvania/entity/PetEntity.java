@@ -14,6 +14,7 @@ public class PetEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int petId;
 
+    private String name;
     private String type;
     private String breed;
     private int age;
@@ -23,14 +24,33 @@ public class PetEntity {
     @JoinColumn(name = "customerId")
     private CustomerEntity customer;
 
+    @ManyToOne
+    @JoinColumn(name = "reservationId")
+    private ReservationEntity reservation;
+
     public PetEntity() { super(); }
 
-    public PetEntity(String type, String breed, int age, String specialNotes, CustomerEntity customer) {
+    public PetEntity(String name, String type, String breed, int age, String specialNotes, CustomerEntity customer) {
+        this.name = name;
         this.type = type;
         this.breed = breed;
         this.age = age;
         this.specialNotes = specialNotes;
         this.customer = customer;
+    }
+
+    public void setReservation(ReservationEntity reservation) {
+        this.reservation = reservation;
+    }
+    public ReservationEntity getReservation() {
+        return reservation;
+    }
+
+    public void setName(String name) { 
+        this.name = name; 
+    }
+    public String getName() { 
+        return name;    
     }
 
     public void setPetId(int petId) { 

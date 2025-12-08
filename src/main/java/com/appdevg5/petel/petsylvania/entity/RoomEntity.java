@@ -17,7 +17,9 @@ public class RoomEntity {
     private float pricePerNight;
     private String availabilityStatus;
 
-    public RoomEntity() { super(); }
+    public RoomEntity() { 
+        super(); 
+    }
 
     public RoomEntity(String roomType, int capacity, float pricePerNight, String availabilityStatus) {
         this.roomType = roomType;

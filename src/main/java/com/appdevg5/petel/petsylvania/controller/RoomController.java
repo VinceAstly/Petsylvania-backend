@@ -2,15 +2,13 @@ package com.appdevg5.petel.petsylvania.controller;
 
 import com.appdevg5.petel.petsylvania.entity.RoomEntity;
 import com.appdevg5.petel.petsylvania.service.RoomService;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/room")
-@CrossOrigin(origins = "https://localhost:3000")
+@CrossOrigin(origins = "http://localhost:3000")
 public class RoomController {
 
     @Autowired

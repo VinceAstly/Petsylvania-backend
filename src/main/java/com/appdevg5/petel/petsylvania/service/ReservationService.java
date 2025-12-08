@@ -1,5 +1,6 @@
 package com.appdevg5.petel.petsylvania.service;
 
+import com.appdevg5.petel.petsylvania.entity.PetEntity;
 import com.appdevg5.petel.petsylvania.entity.ReservationEntity;
 import com.appdevg5.petel.petsylvania.repository.ReservationRepository;
 
@@ -20,8 +21,14 @@ public class ReservationService {
 
     //Create of CRUD
     public ReservationEntity postReservationRecord(ReservationEntity reservation) {
-        return rrepo.save(reservation);
+    if (reservation.getPets() != null) {
+        for (PetEntity pet : reservation.getPets()) {
+            pet.setReservation(reservation); 
+        }
     }
+    
+    return rrepo.save(reservation); // Save triggers the cascade for Pets
+}
 
     //Read all of CRUD
     public List<ReservationEntity> getAllReservations() {

@@ -1,10 +1,13 @@
 package com.appdevg5.petel.petsylvania.entity;
 
+import java.util.List;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.JoinColumn;
 import java.time.LocalDate;
 
@@ -28,6 +31,9 @@ public class ReservationEntity {
     @JoinColumn(name = "customerId")
     private CustomerEntity customer;
 
+    @OneToMany(mappedBy = "reservation", cascade = CascadeType.ALL) 
+    private List<PetEntity> pets;
+    
     public ReservationEntity() { super(); }
 
     public ReservationEntity(LocalDate checkInDate, LocalDate checkOutDate, float totalPrice, String status, RoomEntity room, CustomerEntity customer) {
@@ -39,7 +45,13 @@ public class ReservationEntity {
         this.customer = customer;
     }
 
-    
+    public void setPets(List<PetEntity> pets) {
+        this.pets = pets;
+    }
+    public List<PetEntity> getPets() {
+        return pets;
+    }
+
     public void setReservationId(int reservationId) { 
         this.reservationId = reservationId; 
     }
