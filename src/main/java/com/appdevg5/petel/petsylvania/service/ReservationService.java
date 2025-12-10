@@ -1,12 +1,9 @@
 package com.appdevg5.petel.petsylvania.service;
 
-import com.appdevg5.petel.petsylvania.entity.PetEntity;
 import com.appdevg5.petel.petsylvania.entity.ReservationEntity;
 import com.appdevg5.petel.petsylvania.repository.ReservationRepository;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
@@ -15,45 +12,42 @@ public class ReservationService {
     @Autowired
     private ReservationRepository rrepo;
 
-    public ReservationService() {
-        super();
+    // Create
+    public ReservationEntity createReservation(ReservationEntity reservation) {
+        // We don't need manual loops anymore because we are just saving IDs!
+        return rrepo.save(reservation);
     }
 
-    //Create of CRUD
-    public ReservationEntity postReservationRecord(ReservationEntity reservation) {
-    if (reservation.getPets() != null) {
-        for (PetEntity pet : reservation.getPets()) {
-            pet.setReservation(reservation); 
-        }
-    }
-    
-    return rrepo.save(reservation); // Save triggers the cascade for Pets
-}
-
-    //Read all of CRUD
+    // Read All
     public List<ReservationEntity> getAllReservations() {
         return rrepo.findAll();
     }
 
-    //Read by ID
+    // Read by ID
     public ReservationEntity getReservationById(int id) {
         return rrepo.findById(id).orElse(null);
     }
 
-    //Update of CRUD
+    // Update
     public ReservationEntity updateReservation(int id, ReservationEntity details) {
         ReservationEntity reservation = rrepo.findById(id).orElseThrow(() ->
                 new RuntimeException("Reservation not found with id: " + id));
 
+        // Update standard fields
         reservation.setCheckInDate(details.getCheckInDate());
         reservation.setCheckOutDate(details.getCheckOutDate());
-        reservation.setTotalPrice(details.getTotalPrice());
         reservation.setStatus(details.getStatus());
+        reservation.setTotalPrice(details.getTotalPrice());
+
+        // Update the Choices (IDs)
+        reservation.setRoomId(details.getRoomId());
+        reservation.setServiceIds(details.getServiceIds());
+        reservation.setBookingPetIds(details.getBookingPetIds());
 
         return rrepo.save(reservation);
     }
 
-    //Delete of CRUD
+    // Delete
     public void deleteReservation(int id) {
         rrepo.deleteById(id);
     }
