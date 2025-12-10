@@ -7,46 +7,23 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/service")
+// FIX 1: Change to PLURAL "services" to match your React fetch
+@RequestMapping("/api/services") 
 @CrossOrigin(origins = "http://localhost:3000") 
 public class ServiceController {
 
     @Autowired
     private ServiceService sserv;
 
-    @GetMapping("/print")
-    public String print() {
-        return "Hello, Service";
-    }
-
-    //Create of CRUD
-    @PostMapping("/postservicerecord")
-    public ServiceEntity postServiceRecord(@RequestBody ServiceEntity service) {
-        return sserv.postServiceRecord(service);
-    }
-
-    //Read all of CRUD 
-    @GetMapping("/getAllService")
-    public List<ServiceEntity> getAllService() {
+    // FIX 2: Simplest GET method. No extra "/getAllService" path needed.
+    @GetMapping
+    public List<ServiceEntity> getAllServices() {
         return sserv.getAllServices();
     }
 
-    //Read by ID
-    @GetMapping("/{id}")
-    public ServiceEntity getServiceById(@PathVariable Integer id) {
-        return sserv.getServiceById(id);
-    }
-
-    //Update of CRUD
-    @PutMapping("/{id}")
-    public ServiceEntity updateService(@PathVariable Integer id, @RequestBody ServiceEntity service) {
-        return sserv.updateService(id, service);
-    }
-
-    //Delete of CRUD
-    @DeleteMapping("/{id}")
-    public String deleteService(@PathVariable Integer id) {
-        sserv.deleteService(id);
-        return "Service with id " + id + " deleted successfully.";
+    // Create
+    @PostMapping("/postservicerecord")
+    public ServiceEntity postServiceRecord(@RequestBody ServiceEntity service) {
+        return sserv.postServiceRecord(service);
     }
 }
