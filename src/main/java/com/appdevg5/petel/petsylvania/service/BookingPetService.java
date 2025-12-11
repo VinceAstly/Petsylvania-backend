@@ -12,7 +12,6 @@ public class BookingPetService {
     @Autowired
     private BookingPetRepository bprepo;
 
-    // Save a Pet attached to a booking
     public BookingPetEntity saveBookingPet(BookingPetEntity pet) {
         return bprepo.save(pet);
     }
@@ -21,7 +20,6 @@ public class BookingPetService {
         return bprepo.findAll();
     }
 
-    // NEW: Get multiple pets by a list of IDs
     public List<BookingPetEntity> getBookingPetsByIds(List<Integer> ids) {
         return bprepo.findAllById(ids);
     }

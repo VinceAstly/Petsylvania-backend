@@ -3,16 +3,15 @@ package com.appdevg5.petel.petsylvania.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "booking_pet_entity") // Different table name
+@Table(name = "booking_pet_entity") 
 public class BookingPetEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int bookingPetId;
 
-    // Matches Frontend Input: { name, type, breed, age }
     private String name;
-    private String type;  // e.g., Dog, Cat
+    private String type;  
     private String breed;
     private String age;   
 
@@ -25,7 +24,6 @@ public class BookingPetEntity {
         this.age = age;
     }
 
-    // Getters and Setters
     public int getBookingPetId() { return bookingPetId; }
     public void setBookingPetId(int bookingPetId) { this.bookingPetId = bookingPetId; }
 

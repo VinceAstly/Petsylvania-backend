@@ -12,34 +12,30 @@ public class ReservationService {
     @Autowired
     private ReservationRepository rrepo;
 
-    // Create
+    //Create of CRUD
     public ReservationEntity createReservation(ReservationEntity reservation) {
-        // We don't need manual loops anymore because we are just saving IDs!
         return rrepo.save(reservation);
     }
 
-    // Read All
+    //Read All of CRUD
     public List<ReservationEntity> getAllReservations() {
         return rrepo.findAll();
     }
 
-    // Read by ID
+    //Read by ID
     public ReservationEntity getReservationById(int id) {
         return rrepo.findById(id).orElse(null);
     }
 
-    // Update
+    //Update of CRUD
     public ReservationEntity updateReservation(int id, ReservationEntity details) {
         ReservationEntity reservation = rrepo.findById(id).orElseThrow(() ->
                 new RuntimeException("Reservation not found with id: " + id));
 
-        // Update standard fields
         reservation.setCheckInDate(details.getCheckInDate());
         reservation.setCheckOutDate(details.getCheckOutDate());
         reservation.setStatus(details.getStatus());
         reservation.setTotalPrice(details.getTotalPrice());
-
-        // Update the Choices (IDs)
         reservation.setRoomId(details.getRoomId());
         reservation.setServiceIds(details.getServiceIds());
         reservation.setBookingPetIds(details.getBookingPetIds());
@@ -47,7 +43,7 @@ public class ReservationService {
         return rrepo.save(reservation);
     }
 
-    // Delete
+    //Delete of CRUD
     public void deleteReservation(int id) {
         rrepo.deleteById(id);
     }

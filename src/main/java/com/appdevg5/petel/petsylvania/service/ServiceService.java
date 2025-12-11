@@ -12,22 +12,22 @@ public class ServiceService {
     @Autowired
     private ServiceRepository srepo;
 
-    // Create
+    //Create of CRUD
     public ServiceEntity postServiceRecord(ServiceEntity service) {
         return srepo.save(service);
     }
 
-    // Read All
+    //Read All of CRUD
     public List<ServiceEntity> getAllServices() {
         return srepo.findAll();
     }
 
-    // Read by ID
+    //Read by ID
     public ServiceEntity getServiceById(int id) {
         return srepo.findById(id).orElse(null);
     }
 
-    // Update
+    //Update of CRUD
     public ServiceEntity updateService(int id, ServiceEntity serviceDetails) {
         ServiceEntity service = srepo.findById(id).orElseThrow(() ->
                 new RuntimeException("Service not found with id: " + id));
@@ -39,7 +39,7 @@ public class ServiceService {
         return srepo.save(service);
     }
 
-    // Delete
+    //Delete of CRUD
     public void deleteService(int id) {
         srepo.deleteById(id);
     }

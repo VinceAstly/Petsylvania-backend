@@ -25,14 +25,13 @@ public class PriceCalculationService {
         float servicesPriceTotal = 0.0f;
         long days = 0;
 
-        // 1. Calculate Duration
+        //Calculate Duration
         if (checkInDate != null && checkOutDate != null) {
-            // Include both check-in and check-out days, minimum 1 day
             days = Math.max(1, ChronoUnit.DAYS.between(checkInDate, checkOutDate));
         }
         int totalDays = (int) days;
 
-        // 2. Calculate Room Price
+        //Calculate Room Price
         if (roomId != null) {
             RoomEntity room = roomRepository.findById(roomId).orElse(null);
             if (room != null) {
@@ -40,7 +39,7 @@ public class PriceCalculationService {
             }
         }
 
-        // 3. Calculate Services Price
+        //Calculate Services Price
         if (serviceIds != null && !serviceIds.isEmpty()) {
             List<ServiceEntity> services = serviceRepository.findAllById(serviceIds);
             servicesPriceTotal = (float) services.stream().mapToDouble(ServiceEntity::getPrice).sum();

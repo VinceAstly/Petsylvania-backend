@@ -12,27 +12,19 @@ public class ReservationEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int reservationId;
 
-    // --- Dates ---
     private LocalDate checkInDate;
     private LocalDate checkOutDate;
-    
-    // --- The Selection (Storing IDs is easier for React) ---
-    
-    // 1. ROOM: Stores the ID (e.g., 1)
     private Integer roomId; 
 
-    // 2. SERVICES: Stores a list of IDs (e.g., [1, 3, 5])
     @ElementCollection
     private List<Integer> serviceIds;
 
-    // 3. PETS: Stores the IDs of the pets we just saved (e.g., [10, 11])
     @ElementCollection
     private List<Integer> bookingPetIds;
 
-    // 4. CUSTOMER: Keep this if you have a Login system, otherwise optional
     private Integer customerId; 
 
-    private String status; // e.g., "Pending"
+    private String status; 
     private float totalPrice; 
 
     public ReservationEntity() { super(); }
@@ -46,7 +38,6 @@ public class ReservationEntity {
         this.status = "Pending";
     }
 
-    // --- Getters and Setters ---
     public int getReservationId() { return reservationId; }
     public void setReservationId(int reservationId) { this.reservationId = reservationId; }
 

@@ -6,5 +6,5 @@ import com.appdevg5.petel.petsylvania.entity.ServiceEntity;
 
 @Repository
 public interface ServiceRepository extends JpaRepository<ServiceEntity, Integer> {
-    // Standard JPA methods are enough
+    
 }

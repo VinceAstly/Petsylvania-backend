@@ -11,25 +11,23 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/reservations") // Standardized to Plural
-@CrossOrigin(origins = "http://localhost:3000") // Fixed http vs https
+@RequestMapping("/api/reservations") 
+@CrossOrigin(origins = "http://localhost:3000") 
 public class ReservationController {
 
     @Autowired
     private ReservationService rserv;
 
     @Autowired
-    private PriceCalculationService priceCalculationService; // NEW: Inject Price Service
+    private PriceCalculationService priceCalculationService; 
 
-    // Create
+    //Create of CRUD
     @PostMapping
     public ResponseEntity<?> createReservation(@RequestBody ReservationEntity reservation) {
-         // 1. Validate mandatory fields
         if (reservation.getRoomId() == null || reservation.getCheckInDate() == null || reservation.getCheckOutDate() == null) {
             return new ResponseEntity<>("Room, check-in, and check-out dates are required.", HttpStatus.BAD_REQUEST);
         }
 
-        // 2. Calculate Price
         PriceSummary prices = priceCalculationService.calculatePrice(
             reservation.getRoomId(),
             reservation.getServiceIds(),
@@ -37,36 +35,33 @@ public class ReservationController {
             reservation.getCheckOutDate()
         );
 
-        // 3. Update Reservation Entity with Calculated Price
         reservation.setTotalPrice(prices.getTotalPrice());
         
-        // 4. Set Status and Save
-        reservation.setStatus("Pending"); // Ensure consistent status
+        reservation.setStatus("Pending"); 
         ReservationEntity savedReservation = rserv.createReservation(reservation);
 
-        // Return the saved reservation to the frontend
         return new ResponseEntity<>(savedReservation, HttpStatus.CREATED);
     }
 
-    // Read All
+    //Read All of CRUD
     @GetMapping
     public List<ReservationEntity> getAllReservations() {
         return rserv.getAllReservations();
     }
 
-    // Read by ID
+    //Read by ID
     @GetMapping("/{id}")
     public ReservationEntity getReservationById(@PathVariable Integer id) {
         return rserv.getReservationById(id);
     }
 
-    // Update
+    //Update of CRUD
     @PutMapping("/{id}")
     public ReservationEntity updateReservation(@PathVariable Integer id, @RequestBody ReservationEntity reservation) {
         return rserv.updateReservation(id, reservation);
     }
 
-    // Delete
+    //Delete of CRUD
     @DeleteMapping("/{id}")
     public String deleteReservation(@PathVariable Integer id) {
         rserv.deleteReservation(id);
